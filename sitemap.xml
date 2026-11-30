@@ -43,4 +43,10 @@
   <url><loc>https://blueberrygp.com.br/terms-of-use.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://blueberrygp.com.br/cookies-policy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 
+
+  <!-- Cases -->
+  <url><loc>https://blueberrygp.com.br/cases/</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blueberrygp.com.br/cases/fisioterapia/</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://blueberrygp.com.br/cases/locacao-de-equipamentos/</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
 </urlset>
