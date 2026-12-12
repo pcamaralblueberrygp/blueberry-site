@@ -12,7 +12,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agência de Marketing Digital | Google Ads, Meta Ads e Analytics | Blueberry GP</title>
 <meta name="description" content="Agência de marketing digital especializada em Google Ads, Meta Ads, Analytics e mensuração de resultados para empresas que buscam crescimento com dados e performance.">
-<meta name="theme-color" content="#070a12">
+<meta name="theme-color" content="#0a1633">
+<script>(function(){try{var t=localStorage.getItem("bb-theme");}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -28,7 +29,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:description" content="Marketing digital orientado por dados e performance.">
 <meta name="twitter:image" content="https://blueberrygp.com.br/img/og-image.jpg">
 <link rel="canonical" href="https://blueberrygp.com.br/">
-<link rel="icon" href="/img/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="/img/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +50,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="topbar">
   <div class="wrap">
-    <a href="/" class="logo" aria-label="Blueberry Growth and Performance, início"><img src="/img/logo-footer-white.png" alt="Blueberry Growth and Performance" width="700" height="180"></a>
+    <a href="/" class="logo" aria-label="Blueberry Growth and Performance, início"><img class="logo-d" src="/img/logo-header-dark.png" alt="Blueberry Growth and Performance" width="853" height="236" fetchpriority="high"><img class="logo-l" src="/img/logo-header-light.png" alt="" width="853" height="236"></a>
     <nav id="navMain" aria-label="Menu principal">
       <a href="/google-ads/">Google Ads</a>
       <a href="/meta-ads/">Meta Ads</a>
@@ -58,6 +60,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/blog/">Blog</a>
     </nav>
     <div class="right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
       <a href="https://wa.me/5511975552396" target="_blank" rel="noopener" class="btn btn-light"><span class="btn-label">Falar no WhatsApp</span><span class="ico"><i class="fa-brands fa-whatsapp"></i></span></a>
       <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-controls="navMain" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     </div>
@@ -252,7 +255,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="foot-card">
       <div class="brand">
-        <img src="/img/logo-footer-white.png" alt="Blueberry Growth and Performance" loading="lazy" decoding="async" width="700" height="180">
+        <img class="logo-d" src="/img/logo-header-dark.png" alt="Blueberry Growth and Performance" loading="lazy" decoding="async" width="853" height="236"><img class="logo-l" src="/img/logo-header-light.png" alt="" loading="lazy" decoding="async" width="853" height="236">
         <p>Google Ads • Meta Ads • Analytics • Performance</p>
         <p>Jundiaí - SP</p>
         <p>WhatsApp: <a href="https://wa.me/5511975552396" target="_blank" rel="noopener">(11) 97555-2396</a></p>
@@ -494,6 +497,12 @@ if(btn&&nav){
 }
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Tema claro/escuro */
+var tt=document.getElementById('themeToggle'),meta=document.querySelector('meta[name=theme-color]');
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);if(meta)meta.content=t==='light'?'#f5f7fb':'#0a1633';tt.setAttribute('aria-pressed',t==='light');tt.title=t==='light'?'Mudar para o tema escuro':'Mudar para o tema claro';if(window.__bbRedraw)window.__bbRedraw();}
+applyTheme(document.documentElement.getAttribute('data-theme'));
+tt.addEventListener('click',function(){var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';try{localStorage.setItem('bb-theme',t);}catch(e){}applyTheme(t);});
+
 /* Aparecer ao rolar */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
@@ -548,7 +557,9 @@ render('cedre');
 
 /* Hero: campo de pontos em forma de gráfico de crescimento */
 var cv=document.getElementById('dots');if(!cv)return;
-var ctx=cv.getContext('2d'),W,H,dpr,cols,rows,gap,mx=-1e4,my=-1e4,t0=performance.now(),running=true;
+var ctx=cv.getContext('2d'),W,H,dpr,cols,rows,gap,mx=-1e4,my=-1e4,t0=performance.now(),running=true,DOT='150,175,235',LIGHT=false;
+function colors(){var cs=getComputedStyle(document.documentElement);DOT=cs.getPropertyValue('--dot').trim();LIGHT=document.documentElement.getAttribute('data-theme')==='light';}
+colors();window.__bbRedraw=function(){colors();if(reduce)frame(0);};
 function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);gap=W<640?16:20;cols=Math.ceil(W/gap);rows=Math.ceil(H/gap);}
 function curve(x,t){ /* 0..1 -> altura relativa, sobe para a direita com ondulação */
   var base=Math.pow(x,1.7)*.78+.06;
@@ -565,9 +576,9 @@ function frame(now){
       var isTop=y<top+gap*.5;
       var dx=x-mx,dy=y-my,near=Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/180);
       var fade=Math.min(1,(y-top+gap)/(H*.5));
-      var a=isTop?.95:(.16+.34*(1-fade))+near*.5;
+      var a=isTop?.95:((.16+.34*(1-fade))+near*.5)*(LIGHT?.55:1);
       var rad=isTop?2.1:1.3+near*1.1;
-      ctx.fillStyle=isTop?'rgba(164,198,27,'+a+')':'rgba(140,165,230,'+a+')';
+      ctx.fillStyle=isTop?'rgba(164,198,27,'+a+')':'rgba('+DOT+','+a+')';
       ctx.beginPath();ctx.arc(x,y,rad,0,6.283);ctx.fill();
     }
   }
