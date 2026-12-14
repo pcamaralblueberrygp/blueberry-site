@@ -39,7 +39,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" as="image" href="/img/banner-linkedin.jpeg" fetchpriority="high">
-<link rel="stylesheet" href="/css/style.css">
+<meta name="theme-color" content="#f5f7fb">
+<script>(function(){var t;try{t=localStorage.getItem("bb-theme");}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/site.css">
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"></noscript>
 </head>
@@ -48,24 +53,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MP67SLW2"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-    <header class="header">
-        <div class="container header-container">
-            <a href="/"><img src="/img/logo-header-color.png" alt="Blueberry Growth and Performance" class="logo-header" width="160" height="40" fetchpriority="high" decoding="async"></a>
-        <nav class="nav-main" id="navMain">
-            <a href="/google-ads/">Google Ads</a>
-            <a href="/meta-ads/">Meta Ads</a>
-            <a href="/analytics/">Analytics</a>
-            <a href="/criacao-de-landing-pages/">Landing Pages</a>
-            <a href="/blog/">Blog</a>
-        </nav>
-            <div class="header-right">
-                <button class="nav-toggle" id="navToggle" aria-label="Menu">
-                    <span></span><span></span><span></span>
-                </button>
-                <a href="https://wa.me/5511975552396" target="_blank" class="btn-header">Falar no WhatsApp</a>
-            </div>
-        </div>
-    </header>
+    <header class="topbar">
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="Blueberry Growth and Performance, início"><img class="logo-d" src="/img/logo-header-dark.png" alt="Blueberry Growth and Performance" width="853" height="236" fetchpriority="high"><img class="logo-l" src="/img/logo-header-light.png" alt="" width="853" height="236"></a>
+    <nav id="navMain" aria-label="Menu principal">
+      <a href="/google-ads/">Google Ads</a>
+      <a href="/meta-ads/">Meta Ads</a>
+      <a href="/analytics/">Analytics</a>
+      <a href="/criacao-de-landing-pages/">Landing Pages</a>
+      <a href="/cases/">Cases</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <div class="right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+      <a href="https://wa.me/5511975552396" target="_blank" rel="noopener" class="btn btn-light"><span class="btn-label">Falar no WhatsApp</span><span class="ico"><i class="fa-brands fa-whatsapp"></i></span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-controls="navMain" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
 
 <main>
 <section class="hero">
@@ -145,7 +150,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="section-description">Transparência é parte do nosso trabalho. Saiba exatamente o que você encontra aqui.</p>
         <div class="services-grid" style="grid-template-columns:repeat(2,1fr)">
             <div class="service-card">
-                <h3 style="color:var(--green)">✓ O que fazemos</h3>
+                <h3 style="color:var(--accent)">✓ O que fazemos</h3>
                 <p>Gestão de Google Ads (Search, Display, Shopping, YouTube) · Gestão de Meta Ads (Facebook e Instagram) · Implementação de GA4 e GTM · Rastreamento de conversões · Dashboards de performance · Consultoria em tráfego pago</p>
             </div>
             <div class="service-card">
@@ -227,7 +232,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <input type="text" name="empresa" placeholder="Empresa">
             <textarea name="mensagem" placeholder="Conte sobre seu negócio e o que você quer alcançar com marketing digital." required></textarea>
             <button type="submit">Solicitar análise gratuita</button>
-            <div id="form-message" style="display:none;color:#fff;margin-top:20px;"></div>
+            <div id="form-message" style="display:none;color:var(--accent);margin-top:20px;"></div>
         </form>
     </div>
 </section>
@@ -240,56 +245,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 </section>
     </main>
-    <footer class="footer">
-        <div class="container footer-content">
-            <img src="/img/logo-footer-white.png" alt="Blueberry Growth and Performance" class="footer-logo" loading="lazy" decoding="async" width="700" height="180">
-            <p>Google Ads • Meta Ads • Analytics • Performance</p>
-            <p>Jundiaí - SP</p>
-            <p>WhatsApp: <a href="https://wa.me/5511975552396" target="_blank" class="footer-link">(11) 97555-2396</a></p>
-            <p><a href="mailto:contato@blueberrygp.com.br" class="footer-link">contato@blueberrygp.com.br</a></p>
-            <nav class="footer-nav" aria-label="Mapa do site">
-      <div class="footer-col">
-        <h3>Servi&ccedil;os</h3>
+    <footer class="foot">
+  <div class="wrap">
+    <div class="foot-card">
+      <div class="brand">
+        <img class="logo-d" src="/img/logo-header-dark.png" alt="Blueberry Growth and Performance" loading="lazy" decoding="async" width="853" height="236"><img class="logo-l" src="/img/logo-header-light.png" alt="" loading="lazy" decoding="async" width="853" height="236">
+        <p>Google Ads • Meta Ads • Analytics • Performance</p>
+        <p>Jundiaí - SP</p>
+        <p>WhatsApp: <a href="https://wa.me/5511975552396" target="_blank" rel="noopener">(11) 97555-2396</a></p>
+        <p><a href="mailto:contato@blueberrygp.com.br">contato@blueberrygp.com.br</a></p>
+      </div>
+      <nav class="foot-col" aria-label="Serviços">
+        <h3>Serviços</h3>
         <a href="/google-ads/">Google Ads</a>
         <a href="/meta-ads/">Meta Ads</a>
         <a href="/analytics/">Analytics</a>
-        <a href="/criacao-de-landing-pages/">Cria&ccedil;&atilde;o de Landing Pages</a>
-        <a href="/criacao-de-sites/">Cria&ccedil;&atilde;o de Sites</a>
-      </div>
-      <div class="footer-col">
-        <h3>Jundia&iacute; e regi&atilde;o</h3>
-        <a href="/google-ads-jundiai/">Google Ads em Jundia&iacute;</a>
-        <a href="/meta-ads-jundiai/">Meta Ads em Jundia&iacute;</a>
-        <a href="/agencia-de-marketing-jundiai/">Ag&ecirc;ncia de Marketing em Jundia&iacute;</a>
-      </div>
-      <div class="footer-col">
+        <a href="/criacao-de-landing-pages/">Criação de Landing Pages</a>
+        <a href="/criacao-de-sites/">Criação de Sites</a>
+      </nav>
+      <nav class="foot-col" aria-label="Jundiaí e região">
+        <h3>Jundiaí e região</h3>
+        <a href="/google-ads-jundiai/">Google Ads em Jundiaí</a>
+        <a href="/meta-ads-jundiai/">Meta Ads em Jundiaí</a>
+        <a href="/agencia-de-marketing-jundiai/">Agência de Marketing em Jundiaí</a>
+      </nav>
+      <nav class="foot-col" aria-label="A Blueberry">
         <h3>A Blueberry</h3>
-        <a href="/agencia-de-marketing/">Ag&ecirc;ncia de Marketing</a>
+        <a href="/agencia-de-marketing/">Agência de Marketing</a>
         <a href="/cases/">Cases</a>
         <a href="/blog/">Blog</a>
-      </div>
-    </nav>
-    <div class="footer-links">
-                <a href="/privacy-policy.html">Política de Privacidade</a><span>|</span>
-                <a href="/terms-of-use.html">Termos de Uso</a><span>|</span>
-                <a href="/cookies-policy.html">Política de Cookies</a>
-            </div>
-            <div class="footer-divider"></div>
-            <p>Blueberry Growth and Performance - CNPJ: 45.029.374/0001-78 - © 2026 Todos os direitos reservados.</p>
-        </div>
-    </footer>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>Blueberry Growth and Performance - CNPJ: 45.029.374/0001-78 - © 2026 Todos os direitos reservados.</span>
+      <nav aria-label="Links legais"><a href="/privacy-policy.html">Política de Privacidade</a><a href="/terms-of-use.html">Termos de Uso</a><a href="/cookies-policy.html">Política de Cookies</a></nav>
+    </div>
+  </div>
+</footer>
     <a href="https://wa.me/5511975552396" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
         <img src="/img/icon-wpp.png" alt="WhatsApp" width="56" height="56" decoding="async" fetchpriority="low">
     </a>
-<script>
-(function(){
-    var btn=document.getElementById('navToggle'),nav=document.getElementById('navMain');
-    if(btn&&nav){
-        btn.addEventListener('click',function(){nav.classList.toggle('open');btn.classList.toggle('open');});
-        document.addEventListener('click',function(e){if(!btn.contains(e.target)&&!nav.contains(e.target)){nav.classList.remove('open');btn.classList.remove('open');}});
-    }
-})();
-</script>
 <script>
 document.getElementById('contactForm').addEventListener('submit',function(e){
     e.preventDefault();
@@ -304,5 +299,6 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
     });
 });
 </script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
