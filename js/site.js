@@ -14,6 +14,7 @@
     var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
     try{localStorage.setItem('bb-theme',t);}catch(e){}
     apply(t);
+    tt.classList.remove('spin');void tt.offsetWidth;tt.classList.add('spin');
   });
   var btn=document.getElementById('navToggle'),nav=document.getElementById('navMain');
   if(btn&&nav){
