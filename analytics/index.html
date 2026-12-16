@@ -447,33 +447,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <img src="/img/icon-wpp.png" alt="WhatsApp" width="56" height="56" decoding="async" fetchpriority="low">
 </a>
 
-<script>
-// Form submission
-document.getElementById('contactForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var btn = this.querySelector('button[type="submit"]');
-    var msg = document.getElementById('form-message');
-    btn.textContent = 'Enviando...';
-    btn.disabled = true;
-    var data = new FormData(this);
-    fetch('https://formspree.io/f/xbljeqqg', {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-    }).then(function(r){
-        if(r.ok){
-            msg.style.display = 'block';
-            msg.textContent = 'Mensagem enviada! Entrarei em contato em breve.';
-            document.getElementById('contactForm').reset();
-        } else {
-            msg.style.display = 'block';
-            msg.textContent = 'Erro ao enviar. Tente novamente ou entre em contato pelo WhatsApp.';
-        }
-        btn.textContent = 'Solicitar análise';
-        btn.disabled = false;
-    });
-});
-</script>
 
 <script src="/js/site.js" defer></script>
 </body>

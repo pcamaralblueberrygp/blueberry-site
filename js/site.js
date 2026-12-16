@@ -62,4 +62,58 @@
       }).join('');
     }).catch(function(){});
   }
+  /* Formulário de contato (todas as páginas): planilha (Apps Script) + evento blueberry_lead no GTM */
+  var lf=document.getElementById('contactForm');
+  if(lf){
+    var SCRIPT_URL='https://script.google.com/macros/s/AKfycbyy1jjJpDU0F7dreYTVYcLnqCyNnf0wxOpRFAixxSRWEGCU0_IX6_DFjwUD5diwlnES/exec';
+    var tel=lf.querySelector('[name="telefone"]');
+    if(tel)tel.addEventListener('input',function(){
+      var v=this.value.replace(/\D/g,'').substring(0,11);
+      v=v.length>10?v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/,'($1) $2-$3'):v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/,'($1) $2-$3');
+      this.value=v;
+    });
+    var enviado=false;
+    lf.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(enviado)return;
+      enviado=true;
+      var btn=lf.querySelector('button[type="submit"]'),btnHTML=btn?btn.innerHTML:'';
+      var ok=document.getElementById('successMessage'),msg=document.getElementById('form-message');
+      if(btn){btn.disabled=true;btn.textContent='Enviando...';}
+      var val=function(n){var el=lf.elements[n];return el&&el.value?String(el.value).trim():'';};
+      var nome=val('nome'),partes=nome.split(/\s+/);
+      var geo={};(window.dataLayer||[]).forEach(function(it){if(it&&it.event==='geo_ipinfo')geo=it;});
+      var ls=function(k){try{return localStorage.getItem(k)||'';}catch(x){return '';}};
+      var objetivo=val('objetivo'),investimento=val('investimento');
+      var dados={
+        nome:nome,
+        first_name:(partes[0]||'').toLowerCase(),
+        last_name:partes.length>1?partes[partes.length-1].toLowerCase():'',
+        email:val('email').toLowerCase(),
+        telefone:'55'+val('telefone').replace(/\D/g,''),
+        empresa:val('empresa'),
+        mensagem:[objetivo?'Objetivo: '+objetivo:'',investimento?'Investimento em mídia: '+investimento:'',val('mensagem')].filter(Boolean).join('\n'),
+        objetivo:objetivo,
+        investimento:investimento,
+        landing_page:window.location.href,
+        utm_source:ls('utm_source'),utm_medium:ls('utm_medium'),utm_campaign:ls('utm_campaign'),utm_term:ls('utm_term'),utm_content:ls('utm_content'),
+        gclid:ls('gclid'),fbclid:ls('fbclid'),
+        cep:geo.geo_cep||'',cidade:geo.geo_city||'',estado:geo.geo_uf||'',pais:geo.geo_country||''
+      };
+      fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(dados)})
+      .then(function(){
+        window.dataLayer=window.dataLayer||[];
+        window.dataLayer.push({event:'blueberry_lead'});
+        lf.reset();
+        if(ok){ok.style.display='block';}
+        else if(msg){msg.style.display='block';msg.textContent='Obrigado! Recebi sua mensagem e entrarei em contato em breve.';}
+        if(btn){btn.innerHTML=btnHTML;}
+      })
+      .catch(function(){
+        enviado=false;
+        if(btn){btn.disabled=false;btn.innerHTML=btnHTML;}
+        if(msg){msg.style.display='block';msg.textContent='Erro ao enviar. Tente novamente ou fale comigo pelo WhatsApp.';}
+      });
+    });
+  }
 })();
