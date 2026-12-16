@@ -21,4 +21,20 @@
     btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
     document.addEventListener('click',function(e){if(!btn.contains(e.target)&&!nav.contains(e.target)){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
   }
+  /* Perguntas frequentes em acordeão (.faq-item com h3/h4 + resposta) */
+  document.querySelectorAll('.faq-item').forEach(function(item,i){
+    var q=item.querySelector('h3,h4');
+    if(!q||item.classList.contains('faq-js'))return;
+    var a=document.createElement('div');a.className='faq-a';
+    var inner=document.createElement('div');
+    while(q.nextSibling)inner.appendChild(q.nextSibling);
+    a.appendChild(inner);item.appendChild(a);
+    var id='faq-a-'+i;a.id=id;
+    var b=document.createElement('button');b.type='button';b.className='faq-q';
+    b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',id);
+    b.innerHTML='<span>'+q.innerHTML+'</span><i class="fa-solid fa-plus" aria-hidden="true"></i>';
+    q.innerHTML='';q.appendChild(b);
+    item.classList.add('faq-js');
+    b.addEventListener('click',function(){var o=item.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  });
 })();
