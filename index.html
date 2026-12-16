@@ -34,7 +34,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"></noscript>
@@ -70,8 +70,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main>
 <section class="hero">
-  <canvas id="dots" aria-hidden="true"></canvas>
   <div class="wrap">
+   <div class="hero-grid">
+    <div class="hero-copy">
     <span class="eyebrow">Agência de marketing digital · Jundiaí</span>
     <h1 class="h-xl">Google Ads, Meta Ads e Analytics <span class="soft">para crescer com previsibilidade.</span></h1>
     <p class="lead">Agência de marketing digital focada em geração de demanda, mensuração de resultados e crescimento através de mídia paga.</p>
@@ -80,6 +81,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#resultados" class="btn btn-ghost">Ver resultados</a>
     </div>
     <p class="hero-note"><i class="fa-solid fa-magnifying-glass-chart"></i>Já anuncia no Google? Eu analiso a sua conta de graça e te mostro onde está o desperdício e o que dá para melhorar. Sem compromisso.</p>
+    </div>
+    <div class="hero-visual" aria-label="Case real: Clínica Cedre">
+      <svg class="berry" viewBox="0 0 520 520" aria-hidden="true">
+        <g class="rings"><circle cx="236.2" cy="288.8" r="235" style="--d:0.00s"/><circle cx="202.9" cy="322.1" r="188" style="--d:0.18s"/><circle cx="173.2" cy="351.8" r="146" style="--d:0.36s"/><circle cx="146.4" cy="378.6" r="108" style="--d:0.54s"/></g>
+        <g class="leaf"><polygon points="318,38 382,38 350,92"/><polygon points="392,96 426,30 458,96"/></g>
+      </svg>
+      <a class="hero-case" href="/cases/otorrinolaringologia/">
+        <span class="hc-tag">Case real · Otorrino · Jundiaí</span>
+        <span class="hc-big">42 <i class="fa-solid fa-arrow-right"></i> 402</span>
+        <span class="hc-sub">contatos por mês pelo Google Ads</span>
+        <span class="hc-bars" id="heroBars"></span>
+        <span class="hc-x"><span>fev/25</span><span>abr/26</span></span>
+        <span class="hc-go">Ver o case <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+   </div>
     <div class="stats">
       <div class="stat"><b>10<em>+</em> anos</b><span>de experiência em mídia paga e performance</span></div>
       <div class="stat"><b>5,0 <em>★</em></b><span>nota no Google, em 5 avaliações de clientes</span></div>
@@ -158,7 +175,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="sec" id="como-funciona" style="padding-top:40px">
+<section class="sec berry-deco" id="como-funciona" style="padding-top:40px">
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">Como funciona</span><h2 class="h-lg">Do primeiro contato <span class="soft">ao relatório do mês.</span></h2></div>
@@ -291,7 +308,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="cta">
+<section class="cta berry-deco deco-center">
   <div class="wrap">
     <span class="eyebrow">Próximo passo</span>
     <h2 class="h-xl">Pronto para acelerar <span class="soft">seus resultados?</span></h2>
@@ -397,6 +414,7 @@ document.querySelectorAll('.tabs button').forEach(function(t){
   });
 });
 render('cedre');
+(function(){var hb=document.getElementById('heroBars');if(!hb)return;var c=D.cedre.c,mx=Math.max.apply(null,c);c.forEach(function(v,i){var b=document.createElement('i');b.style.setProperty('--h',(v/mx*100).toFixed(1)+'%');b.style.setProperty('--i',i);if(i===c.length-1)b.className='last';hb.appendChild(b);});})();
 
 /* Hero: campo de pontos em forma de gráfico de crescimento */
 var cv=document.getElementById('dots');if(!cv)return;
