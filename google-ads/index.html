@@ -502,6 +502,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <form id="contactForm"
       class="contact-form">
+<fieldset class="form-goal"><legend>O que você precisa?</legend><div class="pills"><label class="pill"><input type="radio" name="objetivo" value="Análise gratuita da minha conta de Google Ads" required><span>Análise gratuita da minha conta de Google Ads</span></label><label class="pill"><input type="radio" name="objetivo" value="Começar a anunciar"><span>Começar a anunciar</span></label><label class="pill"><input type="radio" name="objetivo" value="Melhorar campanhas que já rodam"><span>Melhorar campanhas que já rodam</span></label><label class="pill"><input type="radio" name="objetivo" value="Site ou landing page"><span>Site ou landing page</span></label><label class="pill"><input type="radio" name="objetivo" value="Mensuração (GA4 e Tag Manager)"><span>Mensuração (GA4 e Tag Manager)</span></label><label class="pill"><input type="radio" name="objetivo" value="Outro assunto"><span>Outro assunto</span></label></div></fieldset>
+<select name="investimento" class="full" aria-label="Investimento mensal em anúncios" required><option value="" disabled selected>Investimento mensal em anúncios</option><option>Ainda não invisto</option><option>Até R$ 1.000</option><option>De R$ 1.000 a R$ 3.000</option><option>De R$ 3.000 a R$ 10.000</option><option>Acima de R$ 10.000</option></select>
+
 
                 <input type="text"
                     name="nome"
@@ -524,8 +527,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
        placeholder="Empresa">
 
                 <textarea name="mensagem"
-                    placeholder="Como posso ajudar?"
-                    required></textarea>
+                    placeholder="Como posso ajudar? (opcional)"></textarea>
 
                 <button type="submit">
                     Enviar mensagem
@@ -729,7 +731,11 @@ const dados = {
 
     empresa: form.empresa.value,
 
-    mensagem: form.mensagem.value,
+    mensagem: [form.objetivo && form.objetivo.value ? 'Objetivo: ' + form.objetivo.value : '', form.investimento && form.investimento.value ? 'Investimento em mídia: ' + form.investimento.value : '', form.mensagem.value].filter(Boolean).join('\n'),
+
+    objetivo: form.objetivo ? form.objetivo.value : '',
+
+    investimento: form.investimento ? form.investimento.value : '',
 
     landing_page: window.location.href,
 

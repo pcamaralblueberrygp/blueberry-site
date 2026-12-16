@@ -37,4 +37,29 @@
     item.classList.add('faq-js');
     b.addEventListener('click',function(){var o=item.classList.toggle('open');b.setAttribute('aria-expanded',o);});
   });
+  /* Botões que já escolhem o objetivo no formulário (ex.: análise gratuita) */
+  document.querySelectorAll('[data-objetivo]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var v=a.getAttribute('data-objetivo');
+      document.querySelectorAll('input[name="objetivo"]').forEach(function(r){if(r.value===v)r.checked=true;});
+    });
+  });
+
+  /* Home: atualiza os 3 últimos posts a partir da página do blog */
+  var hp=document.getElementById('homePosts');
+  if(hp&&window.fetch&&window.DOMParser){
+    fetch('/blog/',{cache:'no-cache'}).then(function(r){return r.ok?r.text():null;}).then(function(t){
+      if(!t)return;
+      var d=new DOMParser().parseFromString(t,'text/html');
+      var cards=[].slice.call(d.querySelectorAll('a.blog-card')).slice(0,3);
+      if(cards.length<3)return;
+      var esc=function(x){var e=document.createElement('div');e.textContent=x||'';return e.innerHTML;};
+      hp.innerHTML=cards.map(function(c){
+        var img=c.querySelector('img'),tag=c.querySelector('.blog-card-tag'),h=c.querySelector('h2,h3'),p=c.querySelector('p'),dt=c.querySelector('.blog-card-meta');
+        return '<a class="post-card reveal in" href="'+esc(c.getAttribute('href'))+'"><span class="post-img"><img src="'+esc(img?img.getAttribute('src'):'')+'" alt="" loading="lazy" decoding="async"></span>'+
+          '<span class="post-body"><span class="post-tag">'+esc(tag&&tag.textContent.trim())+'</span><h3>'+esc(h&&h.textContent.trim())+'</h3><p>'+esc(p&&p.textContent.trim())+'</p>'+
+          '<span class="post-date"><i class="fa-regular fa-calendar"></i>'+esc(dt&&dt.textContent.trim())+'</span></span></a>';
+      }).join('');
+    }).catch(function(){});
+  }
 })();
