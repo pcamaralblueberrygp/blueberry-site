@@ -1,0 +1,41 @@
+name: Avaliações do Google
+
+# Busca uma vez por dia a nota e as avaliações do perfil no Google
+# (Places API) e atualiza a home. Também pode ser rodado à mão.
+on:
+  schedule:
+    - cron: '0 9 * * *'   # 6h em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: reviews
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Buscar avaliações
+        env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+          PLACE_ID: ${{ vars.GOOGLE_PLACE_ID }}
+        run: python3 scripts/update_reviews.py
+
+      - name: Publicar se mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then echo "Sem mudanças."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: atualiza avaliações do Google"
+          git pull --rebase -q origin main
+          git push origin HEAD:main
+          # push feito com o token do Actions não dispara o build do Pages sozinho
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
